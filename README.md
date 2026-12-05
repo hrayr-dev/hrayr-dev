@@ -3,6 +3,8 @@
     <td width="50%"><img src="assets/network.svg" alt="Animated neural network diagram: Hrayr, Full Stack Engineer" width="100%"></td>
     <td width="50%" valign="middle">
 <!-- PROJECTS:START -->
+<h3>Projects</h3>
+<i>Projects will appear here as they are published.</i>
 <!-- PROJECTS:END -->
     </td>
   </tr>
