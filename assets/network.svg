@@ -83,5 +83,5 @@
   <!-- status bar -->
   <rect y="758" width="1200" height="22" fill="#007acc"/>
   <text x="12" y="773" class="ui" xml:space="preserve" style="fill:#fff">⎇ main    ⊗ 0  ⚠ 0</text>
-  <text x="1188" y="773" text-anchor="end" class="ui" xml:space="preserve" style="fill:#fff">Python 3 · kernel: full-stack-v1</text>
+  <text x="1188" y="773" text-anchor="end" class="ui" xml:space="preserve" style="fill:#fff">Python 3</text>
 </svg>

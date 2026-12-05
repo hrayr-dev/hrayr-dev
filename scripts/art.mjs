@@ -166,7 +166,7 @@ function network() {
   return window({
     w: W, h: H, tab: "train.ipynb", tabColor: C.fn, tabGlyph: "{ }", title: "train.ipynb — hrayr-dev",
     label: "VS Code-style notebook. Cell 1 trains a PyTorch network (6, 8, 8, 5, 1) whose inputs are Next.js, React, TypeScript, Prisma, PostgreSQL and Node.js toward one output, production, while its loss converges. Cell 2 runs a RAG pipeline: a question goes to pgvector, the top 5 documents are retrieved, and an LLM answers with 5 sources.",
-    body, style, status: "Python 3 · kernel: full-stack-v1",
+    body, style, status: "Python 3",
   });
 }
 
