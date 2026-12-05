@@ -17,7 +17,7 @@ I'm a **Full Stack Engineer**. I build web apps, admin dashboards and bilingual 
 🌐 [hrayr.dev](https://hrayr.dev)
 
 <p>
-  <img src="https://skillicons.dev/icons?i=nextjs,react,ts,tailwind,prisma,postgres,mysql,sqlite,nodejs,threejs,figma,ps&theme=dark" alt="Next.js, React, TypeScript, Tailwind, Prisma, PostgreSQL, MySQL, SQLite, Node.js, Three.js, Figma, Photoshop">
+  <img src="https://skillicons.dev/icons?i=nextjs,react,ts,tailwind,prisma,postgres,mysql,sqlite,nodejs,threejs,figma,ps&theme=light" alt="Next.js, React, TypeScript, Tailwind, Prisma, PostgreSQL, MySQL, SQLite, Node.js, Three.js, Figma, Photoshop">
 </p>
 
 <img src="assets/stats.svg" alt="Pull requests, commits and stars" width="100%">
