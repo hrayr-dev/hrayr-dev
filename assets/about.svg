@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="270" viewBox="0 0 1200 270" role="img" aria-label="About: I'm a Full Stack Engineer. I build web apps, admin dashboards and bilingual (English / Arabic) sites with Next.js, Prisma and SQL databases. Currently pursuing a Master's degree in Artificial Intelligence.">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="270" viewBox="0 0 1200 270" role="img" aria-label="About: I'm a Full Stack Engineer who enjoys hard problems: I take them apart, find what really matters, and build the simplest solution that works, clean, tested and made to last. Currently pursuing a Master's degree in Artificial Intelligence.">
   <style>
     .h{font:600 13px 'SFMono-Regular',Consolas,Menlo,monospace;letter-spacing:2px;fill:#7dd3fc}
     .m{font:500 13px 'SFMono-Regular',Consolas,Menlo,monospace;fill:#94a3b8}
@@ -9,8 +9,8 @@
   
   <text x="40" y="44" class="h">// about</text>
   <text x="1160" y="44" text-anchor="end" class="h">hrayr.dev ↗</text>
-  <text x="40" y="92" class="b">I'm a <tspan fill="#7dd3fc" font-weight="600">Full Stack Engineer</tspan>. I build web apps, admin dashboards and bilingual (English / Arabic)</text>
-  <text x="40" y="122" class="b">sites with <tspan fill="#7dd3fc" font-weight="600">Next.js</tspan>, <tspan fill="#7dd3fc" font-weight="600">Prisma</tspan> and SQL databases, from the database to the interface.</text>
+  <text x="40" y="92" class="b">I'm a <tspan fill="#7dd3fc" font-weight="600">Full Stack Engineer</tspan> who enjoys <tspan fill="#7dd3fc" font-weight="600">hard problems</tspan>: I take them apart, find what really matters,</text>
+  <text x="40" y="122" class="b">and build the <tspan fill="#7dd3fc" font-weight="600">simplest solution that works</tspan>, clean, tested and made to last.</text>
   <text x="40" y="152" class="b">Currently pursuing a <tspan fill="#7dd3fc" font-weight="600">Master's degree in Artificial Intelligence</tspan>.</text>
   <rect x="40" y="190" width="76.6" height="32" rx="16" fill="#7dd3fc" fill-opacity=".08" stroke="#7dd3fc" stroke-opacity=".45"/><text x="78.3" y="211" text-anchor="middle" class="chip">Next.js</text>
   <rect x="124.6" y="190" width="61" height="32" rx="16" fill="#7dd3fc" fill-opacity=".08" stroke="#7dd3fc" stroke-opacity=".45"/><text x="155.1" y="211" text-anchor="middle" class="chip">React</text>

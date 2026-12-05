@@ -105,13 +105,13 @@ function about() {
   const body = `
   <text x="40" y="44" class="h">// about</text>
   <text x="${W - 40}" y="44" text-anchor="end" class="h">hrayr.dev ↗</text>
-  <text x="40" y="92" class="b">I'm a ${hi("Full Stack Engineer")}. I build web apps, admin dashboards and bilingual (English / Arabic)</text>
-  <text x="40" y="122" class="b">sites with ${hi("Next.js")}, ${hi("Prisma")} and SQL databases, from the database to the interface.</text>
+  <text x="40" y="92" class="b">I'm a ${hi("Full Stack Engineer")} who enjoys ${hi("hard problems")}: I take them apart, find what really matters,</text>
+  <text x="40" y="122" class="b">and build the ${hi("simplest solution that works")}, clean, tested and made to last.</text>
   <text x="40" y="152" class="b">Currently pursuing a ${hi("Master's degree in Artificial Intelligence")}.</text>
   ${chips.join("\n  ")}`;
   const style = `.b{font:400 19px 'Segoe UI',Helvetica,Arial,sans-serif;fill:${WHITE}}
     .chip{font:500 13px 'SFMono-Regular',Consolas,Menlo,monospace;fill:${WHITE}}`;
-  return card(W, H, "About: I'm a Full Stack Engineer. I build web apps, admin dashboards and bilingual (English / Arabic) sites with Next.js, Prisma and SQL databases. Currently pursuing a Master's degree in Artificial Intelligence.", body, style);
+  return card(W, H, "About: I'm a Full Stack Engineer who enjoys hard problems: I take them apart, find what really matters, and build the simplest solution that works, clean, tested and made to last. Currently pursuing a Master's degree in Artificial Intelligence.", body, style);
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
