@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="HRAYR — web developer and music producer">
+  <defs>
+    <linearGradient id="g" x1="0" x2="1">
+      <stop offset="0" stop-color="#00d4ff"/>
+      <stop offset="1" stop-color="#7c3aed"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="60%">
+      <stop offset="0" stop-color="#7c3aed" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <style>
+      .t{font:900 96px 'Orbitron','Audiowide','Arial Black',sans-serif;letter-spacing:18px}
+      .s{font:400 22px 'Inter','Segoe UI',Helvetica,Arial,sans-serif;letter-spacing:6px;fill:#9aa4b2}
+      .b{fill:url(#g);transform-box:fill-box;transform-origin:50% 100%;animation:eq 1.2s ease-in-out infinite alternate}
+      @keyframes eq{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+      @media (prefers-reduced-motion:reduce){.b{animation:none}}
+    </style>
+  </defs>
+  <rect width="1200" height="300" rx="16" fill="#05060a"/>
+  <rect width="1200" height="300" rx="16" fill="url(#glow)"/>
+  <text x="600" y="150" text-anchor="middle" class="t" fill="url(#g)">HRAYR</text>
+  <text x="600" y="198" text-anchor="middle" class="s">WEB DEVELOPER · MUSIC PRODUCER</text>
+  <!-- equalizer bars: one nod to the music side -->
+  <g opacity=".85">
+    <rect class="b" x="540" y="232" width="8" height="40" rx="2" style="animation-delay:-.1s"/>
+    <rect class="b" x="556" y="232" width="8" height="40" rx="2" style="animation-delay:-.7s"/>
+    <rect class="b" x="572" y="232" width="8" height="40" rx="2" style="animation-delay:-.3s"/>
+    <rect class="b" x="588" y="232" width="8" height="40" rx="2" style="animation-delay:-.9s"/>
+    <rect class="b" x="604" y="232" width="8" height="40" rx="2" style="animation-delay:-.2s"/>
+    <rect class="b" x="620" y="232" width="8" height="40" rx="2" style="animation-delay:-.6s"/>
+    <rect class="b" x="636" y="232" width="8" height="40" rx="2" style="animation-delay:-.4s"/>
+    <rect class="b" x="652" y="232" width="8" height="40" rx="2" style="animation-delay:-1s"/>
+  </g>
+</svg>
