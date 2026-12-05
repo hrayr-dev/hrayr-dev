@@ -1,6 +1,9 @@
 // Draws the artwork as VS Code-style dark windows: assets/network.svg and assets/about.svg.
 // Run after editing: node scripts/art.mjs
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
+
+// Sidebar icons: VS Code Codicons, © Microsoft, CC BY 4.0 — https://github.com/microsoft/vscode-codicons
+const ICONS = JSON.parse(readFileSync(new URL("./codicons.json", import.meta.url), "utf8"));
 
 // Dark+ palette
 const C = {
@@ -21,9 +24,12 @@ const codeLine = (x, y, tokens) =>
   `<text x="${x}" y="${y}" class="code" xml:space="preserve">${tokens.map(([t, c]) => `<tspan fill="${c}">${t.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</tspan>`).join("")}</text>`;
 
 function window({ w, h, tab, tabColor, tabGlyph, title, label, body, style = "", status }) {
-  const activityIcons = [0, 1, 2, 3].map((i) =>
-    `<rect x="14" y="${48 + i * 48}" width="20" height="20" rx="3" fill="none" stroke="${i ? C.line : C.ui}" stroke-width="1.6"/>`).join("");
+  const icon = (name, y, color) => `<g transform="translate(12 ${y}) scale(${24 / ICONS[name].size})" fill="${color}">${ICONS[name].paths.join("")}</g>`;
+  const activityIcons = ["files", "search", "source-control", "debug-alt", "extensions"]
+    .map((n, i) => icon(n, 44 + i * 48, i ? C.line : "#ffffff")).join("")
+    + icon("account", h - 22 - 88, C.line) + icon("settings-gear", h - 22 - 44, C.line);
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">
+  <!-- Sidebar icons: VS Code Codicons, © Microsoft, CC BY 4.0, https://github.com/microsoft/vscode-codicons -->
   <style>
     .code{font:15px ${MONO}}
     .ui{font:12px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;fill:${C.ui}}
@@ -37,7 +43,7 @@ function window({ w, h, tab, tabColor, tabGlyph, title, label, body, style = "",
   <text x="${w / 2}" y="19" text-anchor="middle" class="ui">${title}</text>
   <!-- activity bar -->
   <rect y="30" width="48" height="${h - 52}" fill="${C.activity}"/>
-  <rect x="0" y="42" width="2" height="32" fill="${C.ui}"/>
+  <rect x="0" y="38" width="2" height="36" fill="#ffffff"/>
   ${activityIcons}
   <!-- tabs -->
   <rect x="48" y="30" width="${w - 48}" height="35" fill="${C.side}"/>
