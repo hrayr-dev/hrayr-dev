@@ -1,61 +1,92 @@
-// Draws the static artwork: assets/network.svg (the "training run" header) and assets/about.svg.
-// Run once after editing: node scripts/art.mjs
+// Draws the artwork as VS Code-style dark windows: assets/network.svg and assets/about.svg.
+// Run after editing: node scripts/art.mjs
 import { writeFileSync } from "node:fs";
 
-export const NAVY = "#0b1628", SKY = "#7dd3fc", SLATE = "#94a3b8", WHITE = "#e2e8f0";
+// Dark+ palette
+const C = {
+  editor: "#1e1e1e", side: "#252526", title: "#3c3c3c", activity: "#333333", status: "#007acc",
+  line: "#858585", text: "#d4d4d4", ui: "#cccccc",
+  kw: "#569cd6", ctrl: "#c586c0", str: "#ce9178", prop: "#9cdcfe", varb: "#4fc1ff", fn: "#dcdcaa", type: "#4ec9b0", cmt: "#6a9955", num: "#b5cea8",
+};
+const MONO = "Menlo,Consolas,'DejaVu Sans Mono','Courier New',monospace";
 const T = 9; // seconds per training loop
-// Fixed-seed random so the drawing only changes when this file does.
-let seed = 7;
+let seed = 7; // fixed seed so the drawing only changes when this file does
 const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
 
-export const card = (w, h, label, body, extraStyle = "") =>
-  `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">
+// Syntax tokens: [text, colour]
+const k = (s) => [s, C.kw], ct = (s) => [s, C.ctrl], s_ = (s) => [`"${s}"`, C.str], p = (s) => [s, C.prop],
+  v = (s) => [s, C.varb], f = (s) => [s, C.fn], ty = (s) => [s, C.type], cm = (s) => [s, C.cmt], o = (s) => [s, C.text];
+
+const codeLine = (x, y, tokens) =>
+  `<text x="${x}" y="${y}" class="code" xml:space="preserve">${tokens.map(([t, c]) => `<tspan fill="${c}">${t.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</tspan>`).join("")}</text>`;
+
+function window({ w, h, tab, tabColor, tabGlyph, title, label, body, style = "", status }) {
+  const activityIcons = [0, 1, 2, 3].map((i) =>
+    `<rect x="14" y="${48 + i * 48}" width="20" height="20" rx="3" fill="none" stroke="${i ? C.line : C.ui}" stroke-width="1.6"/>`).join("");
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">
   <style>
-    .h{font:600 13px 'SFMono-Regular',Consolas,Menlo,monospace;letter-spacing:2px;fill:${SKY}}
-    .m{font:500 13px 'SFMono-Regular',Consolas,Menlo,monospace;fill:${SLATE}}
-    ${extraStyle}
+    .code{font:15px ${MONO}}
+    .ui{font:12px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;fill:${C.ui}}
+    .ln{font:14px ${MONO};fill:${C.line}}
+    ${style}
   </style>
-  <rect x="1" y="1" width="${w - 2}" height="${h - 2}" rx="14" fill="${NAVY}" stroke="${SKY}" stroke-opacity=".35" stroke-width="1.5"/>
+  <rect width="${w}" height="${h}" fill="${C.editor}"/>
+  <!-- title bar -->
+  <rect width="${w}" height="30" fill="${C.title}"/>
+  <circle cx="18" cy="15" r="6" fill="#ff5f57"/><circle cx="38" cy="15" r="6" fill="#febc2e"/><circle cx="58" cy="15" r="6" fill="#28c840"/>
+  <text x="${w / 2}" y="19" text-anchor="middle" class="ui">${title}</text>
+  <!-- activity bar -->
+  <rect y="30" width="48" height="${h - 52}" fill="${C.activity}"/>
+  <rect x="0" y="42" width="2" height="32" fill="${C.ui}"/>
+  ${activityIcons}
+  <!-- tabs -->
+  <rect x="48" y="30" width="${w - 48}" height="35" fill="${C.side}"/>
+  <rect x="48" y="30" width="170" height="35" fill="${C.editor}"/>
+  <text x="62" y="52" font-family="${MONO}" font-size="12" font-weight="700" fill="${tabColor}">${tabGlyph}</text>
+  <text x="${tabGlyph.length > 2 ? 90 : 84}" y="52" class="ui" style="fill:#ffffff">${tab}</text>
+  <text x="200" y="52" class="ui" style="fill:${C.line}">×</text>
   ${body}
+  <!-- status bar -->
+  <rect y="${h - 22}" width="${w}" height="22" fill="${C.status}"/>
+  <text x="12" y="${h - 7}" class="ui" xml:space="preserve" style="fill:#fff">⎇ main    ⊗ 0  ⚠ 0</text>
+  <text x="${w - 12}" y="${h - 7}" text-anchor="end" class="ui" xml:space="preserve" style="fill:#fff">${status}</text>
 </svg>\n`;
+}
 
 function network() {
-  const W = 1200, H = 410;
+  const W = 1200, H = 540;
   const inputs = ["Next.js", "React", "TypeScript", "Prisma", "PostgreSQL", "Node.js"];
-  const layers = [[170, inputs.length], [310, 8], [450, 8], [590, 5], [700, 1]];
-  const top = 60, bottom = 400;
+  const layers = [[230, inputs.length], [370, 8], [510, 8], [650, 5], [760, 1]];
+  const top = 175, bottom = 505;
   const nodes = layers.map(([x, n]) => Array.from({ length: n }, (_, i) => [x, top + ((bottom - top) * (i + 1)) / (n + 1)]));
 
   let edges = "", pulses = "";
   nodes.slice(0, -1).forEach((layer, l) =>
     layer.forEach(([x1, y1]) =>
       nodes[l + 1].forEach(([x2, y2]) => {
-        const w = (0.08 + rnd() * 0.55).toFixed(2); // the "learned" weight this edge settles on
+        const w = (0.08 + rnd() * 0.5).toFixed(2); // the "learned" weight this edge settles on
         edges += `<line x1="${x1}" y1="${y1.toFixed(1)}" x2="${x2}" y2="${y2.toFixed(1)}" style="--w:${w};stroke-opacity:${w};animation-delay:-${(rnd() * 0.4).toFixed(2)}s"/>`;
         if (rnd() < 0.3)
           pulses += `<line pathLength="100" x1="${x1}" y1="${y1.toFixed(1)}" x2="${x2}" y2="${y2.toFixed(1)}" style="animation-delay:${(l * 0.45 + rnd() * 0.3).toFixed(2)}s"/>`;
       })));
-
+  const last = nodes.length - 1;
   const circles = nodes.flatMap((layer, l) => layer.map(([x, y]) =>
-    `<circle class="n" cx="${x}" cy="${y.toFixed(1)}" r="${l === nodes.length - 1 ? 14 : 9}" style="animation-delay:${(l * 0.45).toFixed(2)}s"/><circle cx="${x}" cy="${y.toFixed(1)}" r="${l === nodes.length - 1 ? 5 : 3.2}" fill="${SKY}"/>`)).join("");
-  const inLabels = nodes[0].map(([x, y], i) => `<text x="${x - 22}" y="${(y + 4.5).toFixed(1)}" text-anchor="end" class="lab">${inputs[i]}</text>`).join("");
-  const [ox, oy] = nodes.at(-1)[0];
+    `<circle class="n" cx="${x}" cy="${y.toFixed(1)}" r="${l === last ? 13 : 8}" style="animation-delay:${(l * 0.45).toFixed(2)}s"/><circle cx="${x}" cy="${y.toFixed(1)}" r="${l === last ? 4.5 : 3}" fill="${C.prop}"/>`)).join("");
+  const inLabels = nodes[0].map(([x, y], i) => `<text x="${x - 20}" y="${(y + 5).toFixed(1)}" text-anchor="end" class="code" fill="${C.str}">"${inputs[i]}"</text>`).join("");
+  const [ox, oy] = nodes[last][0];
 
-  // Loss curve: noisy exponential decay inside the right-hand panel.
-  const px = 900, py = 100, pw = 250, ph = 170;
+  // Loss curve: noisy exponential decay.
+  const px = 900, py = 215, pw = 250, ph = 150;
   const pts = Array.from({ length: 60 }, (_, i) => {
-    const t = i / 59, v = Math.exp(-4 * t) * 0.92 + 0.05 + (rnd() - 0.5) * 0.06 * (1 - t);
-    return `${(px + t * pw).toFixed(1)},${(py + ph - v * ph).toFixed(1)}`;
+    const t = i / 59, val = Math.exp(-4 * t) * 0.92 + 0.05 + (rnd() - 0.5) * 0.06 * (1 - t);
+    return `${(px + t * pw).toFixed(1)},${(py + ph - val * ph).toFixed(1)}`;
   });
 
   const style = `
-    .e line{stroke:${SKY};stroke-width:1.1}
-    .p line{stroke:${WHITE};stroke-width:2.4;stroke-linecap:round;stroke-dasharray:0 100;opacity:0}
-    .n{fill:${NAVY};stroke:${SKY};stroke-width:2}
-    .lab{font:500 14px 'SFMono-Regular',Consolas,Menlo,monospace;fill:${WHITE}}
-    .out{font:600 15px 'SFMono-Regular',Consolas,Menlo,monospace;fill:${SKY}}
-    .loss{fill:none;stroke:${SKY};stroke-width:2.5;stroke-linejoin:round}
-    .done{font:600 13px 'SFMono-Regular',Consolas,Menlo,monospace;fill:${SKY}}
+    .e line{stroke:${C.kw};stroke-width:1.1}
+    .p line{stroke:${C.fn};stroke-width:2.4;stroke-linecap:round;stroke-dasharray:0 100;opacity:0}
+    .n{fill:${C.editor};stroke:${C.kw};stroke-width:2}
+    .loss{fill:none;stroke:${C.varb};stroke-width:2.2;stroke-linejoin:round}
     @media (prefers-reduced-motion:no-preference){
       .e line{animation:learn ${T}s ease-out infinite}
       .p line{animation:pulse ${T / 3}s linear infinite}
@@ -72,49 +103,69 @@ function network() {
     @keyframes done{0%,72%{opacity:0}78%,95%{opacity:1}100%{opacity:0}}`;
 
   const body = `
-  <text x="40" y="44" class="h">// model: full-stack-v1 · training</text>
+  <!-- notebook cell -->
+  <text x="64" y="104" class="ln">[1]</text>
+  <rect x="104" y="80" width="${W - 128}" height="64" fill="${C.side}" stroke="${C.title}"/>
+  <rect x="104" y="80" width="3" height="64" fill="${C.status}"/>
+  ${codeLine(122, 106, [v("model"), o(" = "), ty("Network"), o("(inputs=["), s_("Next.js"), o(", "), s_("React"), o(", "), s_("TypeScript"), o(", "), s_("Prisma"), o(", "), s_("PostgreSQL"), o(", "), s_("Node.js"), o("])")])}
+  ${codeLine(122, 130, [v("model"), o("."), f("fit"), o("("), p("problems"), o(", until="), s_("production"), o(")")])}
+  <!-- cell output -->
   <g class="e">${edges}</g>
   <g class="p">${pulses}</g>
   ${circles}
   ${inLabels}
-  <text x="${ox + 26}" y="${oy + 5}" class="out">production</text>
-
-  <rect x="${px - 24}" y="${py - 44}" width="${pw + 48}" height="${ph + 150}" rx="10" fill="#0f1f38" stroke="${SKY}" stroke-opacity=".2"/>
-  <text x="${px}" y="${py - 18}" class="m">loss</text>
-  <line x1="${px}" y1="${py + ph}" x2="${px + pw}" y2="${py + ph}" stroke="${SLATE}" stroke-opacity=".4"/>
-  <line x1="${px}" y1="${py}" x2="${px}" y2="${py + ph}" stroke="${SLATE}" stroke-opacity=".4"/>
+  <text x="${ox + 24}" y="${oy + 5}" class="code" fill="${C.type}">production</text>
+  <text x="${px}" y="${py - 18}" class="code" fill="${C.ui}" font-size="13">loss</text>
+  <line x1="${px}" y1="${py + ph}" x2="${px + pw}" y2="${py + ph}" stroke="${C.line}"/>
+  <line x1="${px}" y1="${py}" x2="${px}" y2="${py + ph}" stroke="${C.line}"/>
   <polyline class="loss" pathLength="100" points="${pts.join(" ")}"/>
-  <text x="${px}" y="${py + ph + 36}" class="m">epoch</text>
-  <rect x="${px}" y="${py + ph + 48}" width="${pw}" height="8" rx="4" fill="${SKY}" fill-opacity=".15"/>
-  <rect class="bar" x="${px}" y="${py + ph + 48}" width="${pw}" height="8" rx="4" fill="${SKY}"/>
-  <text x="${px}" y="${py + ph + 86}" class="done">✓ converged · ready to ship</text>`;
-  return card(W, H, "Animated neural network whose inputs are Next.js, React, TypeScript, Prisma, PostgreSQL and Node.js and whose output is production, training until the loss converges", body, style);
+  <text x="${px}" y="${py + ph + 40}" class="code" fill="${C.ui}" font-size="13">epoch</text>
+  <rect x="${px}" y="${py + ph + 52}" width="${pw}" height="6" fill="${C.title}"/>
+  <rect class="bar" x="${px}" y="${py + ph + 52}" width="${pw}" height="6" fill="${C.type}"/>
+  <text x="${px}" y="${py + ph + 88}" class="code done" fill="${C.cmt}" font-size="14"># ✓ converged · ready to ship</text>`;
+
+  return window({
+    w: W, h: H, tab: "train.ipynb", tabColor: C.fn, tabGlyph: "{ }", title: "train.ipynb — hrayr-dev",
+    label: "VS Code-style notebook: a neural network whose inputs are Next.js, React, TypeScript, Prisma, PostgreSQL and Node.js trains toward one output, production, while its loss curve converges",
+    body, style, status: "Python 3 · kernel: full-stack-v1",
+  });
 }
 
 function about() {
-  const W = 1200, H = 270;
-  const hi = (s) => `<tspan fill="${SKY}" font-weight="600">${s}</tspan>`;
-  const stack = ["Next.js", "React", "TypeScript", "Tailwind", "Prisma", "PostgreSQL", "MySQL", "SQLite", "Node.js", "Three.js", "Figma", "Photoshop"];
-  let x = 40;
-  const chips = stack.map((s) => {
-    const w = s.length * 7.8 + 22; // monospace, so width is predictable
-    const chip = `<rect x="${x}" y="190" width="${w}" height="32" rx="16" fill="${SKY}" fill-opacity=".08" stroke="${SKY}" stroke-opacity=".45"/><text x="${x + w / 2}" y="211" text-anchor="middle" class="chip">${s}</text>`;
-    x += w + 8;
-    return chip;
+  const W = 1200;
+  const lines = [
+    [cm("// about.ts")],
+    [k("const"), o(" "), v("hrayr"), o(" = {")],
+    [o("  "), p("role"), o(": "), s_("Full Stack Engineer"), o(",")],
+    [o("  "), p("loves"), o(": "), s_("hard problems"), o(",")],
+    [o("  "), p("approach"), o(": [")],
+    [o("    "), s_("take them apart"), o(",")],
+    [o("    "), s_("find what really matters"), o(",")],
+    [o("    "), s_("build the simplest solution that works"), o(",")],
+    [o("  ],")],
+    [o("  "), p("standards"), o(": ["), s_("clean"), o(", "), s_("tested"), o(", "), s_("made to last"), o("],")],
+    [o("  "), p("studying"), o(": "), s_("Master's degree in Artificial Intelligence"), o(",")],
+    [o("  "), p("stack"), o(": ["), s_("Next.js"), o(", "), s_("React"), o(", "), s_("TypeScript"), o(", "), s_("Tailwind"), o(", "), s_("Prisma"), o(", "), s_("PostgreSQL"), o(",")],
+    [o("          "), s_("MySQL"), o(", "), s_("SQLite"), o(", "), s_("Node.js"), o(", "), s_("Three.js"), o(", "), s_("Figma"), o(", "), s_("Photoshop"), o("],")],
+    [o("};")],
+    [],
+    [ct("export default"), o(" "), v("hrayr"), o(";")],
+    [],
+  ];
+  const y0 = 92, lh = 24, H = y0 + lines.length * lh + 22;
+  const cursorLine = lines.length - 1;
+  const body = lines.map((t, i) =>
+    `<text x="96" y="${y0 + i * lh}" text-anchor="end" class="ln"${i === cursorLine ? ` style="fill:${C.ui}"` : ""}>${i + 1}</text>${t.length ? codeLine(116, y0 + i * lh, t) : ""}`).join("\n  ")
+    + `\n  <rect x="48" y="${y0 + cursorLine * lh - 17}" width="${W - 48}" height="${lh}" fill="#ffffff" fill-opacity=".04"/>`
+    + `\n  <rect class="cur" x="116" y="${y0 + cursorLine * lh - 15}" width="2" height="19" fill="#aeafad"/>`;
+  const style = `@media (prefers-reduced-motion:no-preference){.cur{animation:blink 1.1s steps(1) infinite}}
+    @keyframes blink{50%{opacity:0}}`;
+  return window({
+    w: W, h: H, tab: "about.ts", tabColor: "#519aba", tabGlyph: "TS", title: "about.ts — hrayr-dev",
+    label: "About, as a TypeScript file: Hrayr is a Full Stack Engineer who loves hard problems. Approach: take them apart, find what really matters, build the simplest solution that works. Standards: clean, tested, made to last. Studying a Master's degree in Artificial Intelligence. Stack: Next.js, React, TypeScript, Tailwind, Prisma, PostgreSQL, MySQL, SQLite, Node.js, Three.js, Figma, Photoshop.",
+    body, style, status: `Ln ${cursorLine + 1}, Col 1   Spaces: 2   UTF-8   TypeScript`,
   });
-  const body = `
-  <text x="40" y="44" class="h">// about</text>
-  <text x="${W - 40}" y="44" text-anchor="end" class="h">hrayr.dev ↗</text>
-  <text x="40" y="92" class="b">I'm a ${hi("Full Stack Engineer")} who enjoys ${hi("hard problems")}: I take them apart, find what really matters,</text>
-  <text x="40" y="122" class="b">and build the ${hi("simplest solution that works")}, clean, tested and made to last.</text>
-  <text x="40" y="152" class="b">Currently pursuing a ${hi("Master's degree in Artificial Intelligence")}.</text>
-  ${chips.join("\n  ")}`;
-  const style = `.b{font:400 19px 'Segoe UI',Helvetica,Arial,sans-serif;fill:${WHITE}}
-    .chip{font:500 13px 'SFMono-Regular',Consolas,Menlo,monospace;fill:${WHITE}}`;
-  return card(W, H, "About: I'm a Full Stack Engineer who enjoys hard problems: I take them apart, find what really matters, and build the simplest solution that works, clean, tested and made to last. Currently pursuing a Master's degree in Artificial Intelligence.", body, style);
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
-  writeFileSync("assets/network.svg", network());
-  writeFileSync("assets/about.svg", about());
-}
+writeFileSync("assets/network.svg", network());
+writeFileSync("assets/about.svg", about());
