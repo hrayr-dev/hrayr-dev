@@ -1,14 +1,16 @@
 <table>
   <tr>
-    <td width="50%"><img src="assets/cassette.svg" alt="Cassette tape labelled HRAYR, Full Stack Mix" width="100%"></td>
+    <td width="50%"><img src="assets/network.svg" alt="Animated neural network diagram: Hrayr, Full Stack Engineer" width="100%"></td>
     <td width="50%" valign="middle">
-<!-- TRACKS:START -->
-<h3>📼 Tracklist · Side A</h3>
-<i>Still recording… public projects will land here.</i>
-<!-- TRACKS:END -->
+<!-- PROJECTS:START -->
+<!-- PROJECTS:END -->
     </td>
   </tr>
 </table>
+
+<table>
+  <tr>
+    <td>
 
 ### About
 
@@ -16,10 +18,10 @@ I'm a **Full Stack Engineer**. I build web apps, admin dashboards and bilingual 
 
 🌐 [hrayr.dev](https://hrayr.dev)
 
-<p>
-  <img src="https://skillicons.dev/icons?i=nextjs,react,ts,tailwind,prisma,postgres,mysql,sqlite,nodejs,threejs,figma,ps&theme=light" alt="Next.js, React, TypeScript, Tailwind, Prisma, PostgreSQL, MySQL, SQLite, Node.js, Three.js, Figma, Photoshop">
-</p>
+<img src="https://skillicons.dev/icons?i=nextjs,react,ts,tailwind,prisma,postgres,mysql,sqlite,nodejs,threejs,figma,ps&theme=dark" alt="Next.js, React, TypeScript, Tailwind, Prisma, PostgreSQL, MySQL, SQLite, Node.js, Three.js, Figma, Photoshop">
+
+</td>
+  </tr>
+</table>
 
 <img src="assets/stats.svg" alt="Pull requests, commits and stars" width="100%">
-
-<img src="assets/activity.svg" alt="Contribution activity over the last 12 months" width="100%">
