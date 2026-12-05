@@ -1,5 +1,5 @@
 // Draws the static artwork: assets/network.svg (the "training run" header) and assets/about.svg.
-// Run once after editing: node scripts/art.mjs   (stats.svg is drawn daily by build.mjs)
+// Run once after editing: node scripts/art.mjs
 import { writeFileSync } from "node:fs";
 
 export const NAVY = "#0b1628", SKY = "#7dd3fc", SLATE = "#94a3b8", WHITE = "#e2e8f0";
