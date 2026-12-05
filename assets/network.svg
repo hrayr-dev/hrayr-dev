@@ -12,11 +12,11 @@
     @media (prefers-reduced-motion:no-preference){
       .e line{animation:learn 9s ease-out infinite}
       .p line{animation:pulse 3s linear infinite}
-      .n{animation:fire 3s ease-in-out infinite}
+      .n{animation:fire 3s ease-in-out infinite backwards}
       .loss{stroke-dasharray:100;animation:draw 9s ease-out infinite}
       .bar{transform-box:fill-box;transform-origin:left;animation:fill 9s ease-out infinite}
       .done{animation:done 9s ease-out infinite}
-      .doc{animation:doc 9s ease-out infinite}
+      .doc{animation:doc 9s ease-out infinite backwards}
       .llm{animation:llm 9s ease-out infinite}
       .ans{animation:done 9s ease-out infinite}
     }

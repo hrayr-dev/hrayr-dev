@@ -113,11 +113,11 @@ function network() {
     @media (prefers-reduced-motion:no-preference){
       .e line{animation:learn ${T}s ease-out infinite}
       .p line{animation:pulse ${T / 3}s linear infinite}
-      .n{animation:fire ${T / 3}s ease-in-out infinite}
+      .n{animation:fire ${T / 3}s ease-in-out infinite backwards}
       .loss{stroke-dasharray:100;animation:draw ${T}s ease-out infinite}
       .bar{transform-box:fill-box;transform-origin:left;animation:fill ${T}s ease-out infinite}
       .done{animation:done ${T}s ease-out infinite}
-      .doc{animation:doc ${T}s ease-out infinite}
+      .doc{animation:doc ${T}s ease-out infinite backwards}
       .llm{animation:llm ${T}s ease-out infinite}
       .ans{animation:done ${T}s ease-out infinite}
     }
