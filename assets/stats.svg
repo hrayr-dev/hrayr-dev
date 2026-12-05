@@ -1,7 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="130" viewBox="0 0 1200 130" role="img" aria-label="0 pull requests, 5 commits, 0 stars">
-  <style>.n{font:600 40px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#7dd3fc}.l{font:600 13px 'Segoe UI',Helvetica,Arial,sans-serif;letter-spacing:3px;fill:#94a3b8}</style>
-  <rect x="1" y="1" width="1198" height="128" rx="12" fill="#0b1628" stroke="#7dd3fc" stroke-opacity=".35" stroke-width="1.5"/>
-  <text x="200" y="68" text-anchor="middle" class="n">0</text><text x="200" y="96" text-anchor="middle" class="l">PULL REQUESTS</text>
-  <line x1="400" y1="30" x2="400" y2="100" stroke="#7dd3fc" stroke-opacity=".2"/><text x="600" y="68" text-anchor="middle" class="n">5</text><text x="600" y="96" text-anchor="middle" class="l">COMMITS</text>
-  <line x1="800" y1="30" x2="800" y2="100" stroke="#7dd3fc" stroke-opacity=".2"/><text x="1000" y="68" text-anchor="middle" class="n">0</text><text x="1000" y="96" text-anchor="middle" class="l">STARS</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="170" viewBox="0 0 1200 170" role="img" aria-label="0 pull requests, 6 commits, 0 stars">
+  <style>
+    .h{font:600 13px 'SFMono-Regular',Consolas,Menlo,monospace;letter-spacing:2px;fill:#7dd3fc}
+    .m{font:500 13px 'SFMono-Regular',Consolas,Menlo,monospace;fill:#94a3b8}
+    .n{font:600 42px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#7dd3fc}
+  </style>
+  <rect x="1" y="1" width="1198" height="168" rx="14" fill="#0b1628" stroke="#7dd3fc" stroke-opacity=".35" stroke-width="1.5"/>
+  <text x="40" y="44" class="h">// live metrics</text>
+  <text x="226.66666666666666" y="112" text-anchor="middle" class="n">0</text><text x="226.66666666666666" y="140" text-anchor="middle" class="m">pull requests</text>
+  <line x1="413.3333333333333" y1="78" x2="413.3333333333333" y2="144" stroke="#7dd3fc" stroke-opacity=".2"/><text x="600" y="112" text-anchor="middle" class="n">6</text><text x="600" y="140" text-anchor="middle" class="m">commits</text>
+  <line x1="786.6666666666666" y1="78" x2="786.6666666666666" y2="144" stroke="#7dd3fc" stroke-opacity=".2"/><text x="973.3333333333333" y="112" text-anchor="middle" class="n">0</text><text x="973.3333333333333" y="140" text-anchor="middle" class="m">stars</text>
 </svg>
