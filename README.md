@@ -3,6 +3,8 @@
     <td width="50%"><img src="assets/cassette.svg" alt="Cassette tape labelled HRAYR, Full Stack Mix" width="100%"></td>
     <td width="50%" valign="middle">
 <!-- TRACKS:START -->
+<h3>📼 Tracklist · Side A</h3>
+<i>Still recording… public projects will land here.</i>
 <!-- TRACKS:END -->
     </td>
   </tr>
