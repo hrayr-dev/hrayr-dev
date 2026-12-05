@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="270" viewBox="0 0 1200 270" role="img" aria-label="About: I'm a Full Stack Engineer. I build web apps, admin dashboards and bilingual (English / Arabic) sites with Next.js, Prisma and SQL databases. Currently pursuing a Master's degree in Artificial Intelligence.">
+  <style>
+    .h{font:600 13px 'SFMono-Regular',Consolas,Menlo,monospace;letter-spacing:2px;fill:#7dd3fc}
+    .m{font:500 13px 'SFMono-Regular',Consolas,Menlo,monospace;fill:#94a3b8}
+    .b{font:400 19px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#e2e8f0}
+    .chip{font:500 13px 'SFMono-Regular',Consolas,Menlo,monospace;fill:#e2e8f0}
+  </style>
+  <rect x="1" y="1" width="1198" height="268" rx="14" fill="#0b1628" stroke="#7dd3fc" stroke-opacity=".35" stroke-width="1.5"/>
+  
+  <text x="40" y="44" class="h">// about</text>
+  <text x="1160" y="44" text-anchor="end" class="h">hrayr.dev ↗</text>
+  <text x="40" y="92" class="b">I'm a <tspan fill="#7dd3fc" font-weight="600">Full Stack Engineer</tspan>. I build web apps, admin dashboards and bilingual (English / Arabic)</text>
+  <text x="40" y="122" class="b">sites with <tspan fill="#7dd3fc" font-weight="600">Next.js</tspan>, <tspan fill="#7dd3fc" font-weight="600">Prisma</tspan> and SQL databases, from the database to the interface.</text>
+  <text x="40" y="152" class="b">Currently pursuing a <tspan fill="#7dd3fc" font-weight="600">Master's degree in Artificial Intelligence</tspan>.</text>
+  <rect x="40" y="190" width="76.6" height="32" rx="16" fill="#7dd3fc" fill-opacity=".08" stroke="#7dd3fc" stroke-opacity=".45"/><text x="78.3" y="211" text-anchor="middle" class="chip">Next.js</text>
+  <rect x="124.6" y="190" width="61" height="32" rx="16" fill="#7dd3fc" fill-opacity=".08" stroke="#7dd3fc" stroke-opacity=".45"/><text x="155.1" y="211" text-anchor="middle" class="chip">React</text>
+  <rect x="193.6" y="190" width="100" height="32" rx="16" fill="#7dd3fc" fill-opacity=".08" stroke="#7dd3fc" stroke-opacity=".45"/><text x="243.6" y="211" text-anchor="middle" class="chip">TypeScript</text>
+  <rect x="301.6" y="190" width="84.4" height="32" rx="16" fill="#7dd3fc" fill-opacity=".08" stroke="#7dd3fc" stroke-opacity=".45"/><text x="343.8" y="211" text-anchor="middle" class="chip">Tailwind</text>
+  <rect x="394" y="190" width="68.8" height="32" rx="16" fill="#7dd3fc" fill-opacity=".08" stroke="#7dd3fc" stroke-opacity=".45"/><text x="428.4" y="211" text-anchor="middle" class="chip">Prisma</text>
+  <rect x="470.8" y="190" width="100" height="32" rx="16" fill="#7dd3fc" fill-opacity=".08" stroke="#7dd3fc" stroke-opacity=".45"/><text x="520.8" y="211" text-anchor="middle" class="chip">PostgreSQL</text>
+  <rect x="578.8" y="190" width="61" height="32" rx="16" fill="#7dd3fc" fill-opacity=".08" stroke="#7dd3fc" stroke-opacity=".45"/><text x="609.3" y="211" text-anchor="middle" class="chip">MySQL</text>
+  <rect x="647.8" y="190" width="68.8" height="32" rx="16" fill="#7dd3fc" fill-opacity=".08" stroke="#7dd3fc" stroke-opacity=".45"/><text x="682.1999999999999" y="211" text-anchor="middle" class="chip">SQLite</text>
+  <rect x="724.5999999999999" y="190" width="76.6" height="32" rx="16" fill="#7dd3fc" fill-opacity=".08" stroke="#7dd3fc" stroke-opacity=".45"/><text x="762.8999999999999" y="211" text-anchor="middle" class="chip">Node.js</text>
+  <rect x="809.1999999999999" y="190" width="84.4" height="32" rx="16" fill="#7dd3fc" fill-opacity=".08" stroke="#7dd3fc" stroke-opacity=".45"/><text x="851.4" y="211" text-anchor="middle" class="chip">Three.js</text>
+  <rect x="901.5999999999999" y="190" width="61" height="32" rx="16" fill="#7dd3fc" fill-opacity=".08" stroke="#7dd3fc" stroke-opacity=".45"/><text x="932.0999999999999" y="211" text-anchor="middle" class="chip">Figma</text>
+  <rect x="970.5999999999999" y="190" width="92.2" height="32" rx="16" fill="#7dd3fc" fill-opacity=".08" stroke="#7dd3fc" stroke-opacity=".45"/><text x="1016.6999999999999" y="211" text-anchor="middle" class="chip">Photoshop</text>
+</svg>
